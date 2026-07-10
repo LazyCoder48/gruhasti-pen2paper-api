@@ -1,0 +1,10 @@
+package vip.gruhasti.pen2paper.dto;
+
+import jakarta.validation.constraints.NotBlank;
+import lombok.Data;
+
+@Data
+public class AddWishlistItemRequest {
+    @NotBlank
+    private String productId;
+}

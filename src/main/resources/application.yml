@@ -1,0 +1,35 @@
+server:
+  port: 8082
+
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [txnId=%X{txnId:-}] %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [txnId=%X{txnId:-}] %logger{36} - %msg%n"
+
+spring:
+  application:
+    name: pen2paper-api
+  mongodb:
+    uri: mongodb://localhost:27017/gruhasti_pen2paper
+  mail:
+    host: smtp.office365.com
+    port: 587
+    username: ${MAIL_USERNAME:contact@gruhasti.vip}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+gruhasti:
+  sso:
+    base-url: ${SSO_BASE_URL:http://localhost:8090}
+  jwt:
+    secret: ${JWT_SECRET:change-this-secret-in-production}
+  cors:
+    allowed-origins:
+      - http://localhost:4202
+      - https://gruhasti.vip
+      - https://pen2ppr.gruhasti.vip
