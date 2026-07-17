@@ -23,6 +23,13 @@ public class Order {
     @Indexed
     private String userId;
 
+    /**
+     * Email address of the customer who placed the order, captured from the JWT's
+     * {@code email} claim at placement time (this app has no local User model to look it up
+     * from later). Used to address the order-placed and order-status-update notifications.
+     */
+    private String customerEmail;
+
     private List<OrderItem> items = new ArrayList<>();
 
     private double subtotal;

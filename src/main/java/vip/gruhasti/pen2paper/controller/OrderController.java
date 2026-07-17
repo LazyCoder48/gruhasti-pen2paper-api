@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import vip.gruhasti.pen2paper.dto.PlaceOrderRequest;
 import vip.gruhasti.pen2paper.model.Order;
+import vip.gruhasti.pen2paper.security.AuthenticatedUser;
 import vip.gruhasti.pen2paper.service.OrderService;
 
 import java.util.List;
@@ -24,7 +25,8 @@ public class OrderController {
 
     @PostMapping
     public Order placeOrder(Authentication authentication, @Valid @RequestBody PlaceOrderRequest req) {
-        return orderService.placeOrder(authentication.getName(), req);
+        AuthenticatedUser customer = authentication.getDetails() instanceof AuthenticatedUser au ? au : null;
+        return orderService.placeOrder(authentication.getName(), req, customer);
     }
 
     @GetMapping

@@ -3,12 +3,16 @@ server:
 
 logging:
   pattern:
-    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [txnId=%X{txnId:-}] %logger{36} - %msg%n"
-    file: "%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [txnId=%X{txnId:-}] %logger{36} - %msg%n"
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [txnId=%X{txnId:-}] %logger{36}:%line - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [txnId=%X{txnId:-}] %logger{36}:%line - %msg%n"
 
 spring:
   application:
     name: pen2paper-api
+  servlet:
+    multipart:
+      max-file-size: 3MB
+      max-request-size: 3MB
   mongodb:
     uri: mongodb://localhost:27017/gruhasti_pen2paper
   mail:
@@ -23,7 +27,14 @@ spring:
           starttls:
             enable: true
 
+azure:
+  client-id: ${AZURE_CLIENT_ID}
+  client-secret: ${AZURE_CLIENT_SECRET}
+  tenant-id: ${AZURE_TENANT_ID}
+  sender-email: ${AZURE_SENDER_EMAIL:ajitesh.newnaha@gruhasti.vip}
+
 gruhasti:
+  public-base-url: ${PUBLIC_BASE_URL:https://pen2ppr.gruhasti.vip}
   sso:
     base-url: ${SSO_BASE_URL:http://localhost:8090}
   jwt:

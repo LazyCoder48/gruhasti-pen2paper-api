@@ -35,3 +35,12 @@ bin/
 ### macOS / Windows ###
 .DS_Store
 Thumbs.db
+
+# Local secrets — never commit real credentials
+.env
+.env.local
+.env.*.local
+application-local.yml
+application-local.yaml
+application-secrets.yml
+application-secrets.yaml
