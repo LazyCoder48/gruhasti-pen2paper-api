@@ -42,7 +42,9 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/products/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/gift-hampers/eligible-items").permitAll()
                         .requestMatchers("/api/email-templates/*/header-image").permitAll()
-                        .requestMatchers("/api/admin/**").hasRole("ADMIN")
+                        // SUPER_ADMIN (minted by sso-api) is a strict superset of ADMIN access here —
+                        // this app has no concept of its own super-admin, so accept either.
+                        .requestMatchers("/api/admin/**").hasAnyRole("ADMIN", "SUPER_ADMIN")
                         .anyRequest().authenticated()
                 )
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class)
