@@ -19,7 +19,8 @@ public class EmailTemplate {
 
     public enum Type {
         ORDER_PLACED,
-        ORDER_STATUS_UPDATE
+        ORDER_STATUS_UPDATE,
+        PRODUCT_ADDED
     }
 
     @Id

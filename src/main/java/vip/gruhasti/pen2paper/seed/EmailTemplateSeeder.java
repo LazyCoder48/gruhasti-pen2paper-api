@@ -46,6 +46,19 @@ public class EmailTemplateSeeder implements CommandLineRunner {
             t.setEnabled(true);
             return t;
         });
+
+        seedIfMissing(EmailTemplate.Type.PRODUCT_ADDED, () -> {
+            var t = new EmailTemplate();
+            t.setType(EmailTemplate.Type.PRODUCT_ADDED);
+            t.setSubject("New at Pen2Paper: fresh arrivals");
+            t.setHeading("Something new just landed");
+            t.setBodyText(
+                    "We've just added a new product to Pen2Paper — take a look and see what's fresh.");
+            t.setButtonLabel("View product");
+            t.setButtonUrl("https://pen2ppr.gruhasti.vip/products");
+            t.setEnabled(true);
+            return t;
+        });
     }
 
     private void seedIfMissing(EmailTemplate.Type type, Supplier<EmailTemplate> factory) {

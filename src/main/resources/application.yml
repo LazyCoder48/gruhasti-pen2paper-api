@@ -34,9 +34,14 @@ azure:
   sender-email: ${AZURE_SENDER_EMAIL:ajitesh.newnaha@gruhasti.vip}
 
 gruhasti:
-  public-base-url: ${PUBLIC_BASE_URL:https://pen2ppr.gruhasti.vip}
+  public-base-url: ${PUBLIC_BASE_URL:https://gruhasti.vip/pen2paper-api}
+  public-ui-base-url: ${PUBLIC_UI_BASE_URL:https://gruhasti.vip/pen2paper-ui}
   sso:
     base-url: ${SSO_BASE_URL:http://localhost:8090}
+  internal:
+    api-key: ${INTERNAL_API_KEY:change-this-internal-key-in-production}
+  mail:
+    encrypt-subject-prefix: ${MAIL_ENCRYPT_SUBJECT_PREFIX:[Encrypt] }
   jwt:
     secret: ${JWT_SECRET:change-this-secret-in-production}
   cors:
