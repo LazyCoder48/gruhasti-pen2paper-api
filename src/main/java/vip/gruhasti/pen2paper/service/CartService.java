@@ -7,10 +7,12 @@ import org.springframework.web.server.ResponseStatusException;
 import vip.gruhasti.pen2paper.dto.AddCartItemRequest;
 import vip.gruhasti.pen2paper.model.Cart;
 import vip.gruhasti.pen2paper.model.CartItem;
+import vip.gruhasti.pen2paper.model.Category;
 import vip.gruhasti.pen2paper.model.GiftHamperItem;
 import vip.gruhasti.pen2paper.model.Product;
 import vip.gruhasti.pen2paper.model.VariantOption;
 import vip.gruhasti.pen2paper.repository.CartRepository;
+import vip.gruhasti.pen2paper.repository.CategoryRepository;
 
 import java.util.List;
 
@@ -19,6 +21,7 @@ import java.util.List;
 public class CartService {
 
     private final CartRepository cartRepository;
+    private final CategoryRepository categoryRepository;
     private final ProductService productService;
 
     public List<CartItem> getItems(String userId) {
@@ -43,9 +46,11 @@ public class CartService {
             existing.setQty(existing.getQty() + req.getQty());
         } else {
             String image = product.getImages().isEmpty() ? "" : product.getImages().get(0);
+            String category = product.getCategoryId() == null ? null
+                    : categoryRepository.findById(product.getCategoryId()).map(Category::getName).orElse(null);
             cart.getItems().add(new CartItem(
                     itemId, product.getId(), product.getName(), variant.getLabel(),
-                    variant.getPrice(), req.getQty(), image, product.getCategory(), List.of()
+                    variant.getPrice(), req.getQty(), image, category, List.of()
             ));
         }
 

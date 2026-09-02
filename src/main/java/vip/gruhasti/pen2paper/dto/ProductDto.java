@@ -9,6 +9,8 @@ public record ProductDto(
         String id,
         String name,
         String category,
+        String brand,
+        String subCategory,
         String tagline,
         String description,
         String longDescription,
@@ -20,6 +22,9 @@ public record ProductDto(
         double rating,
         int reviewCount,
         List<ProductSpec> specs,
-        List<ProductReview> reviews
+        List<ProductReview> reviews,
+        String packageSize,
+        int minimumOrderQuantity,
+        List<String> tags
 ) {
 }

@@ -22,8 +22,18 @@ public class Product {
 
     private String name;
 
+    private String brandId;
+
     @Indexed
-    private String category;
+    private String categoryId;
+
+    private String subCategoryId;
+
+    private String packageSize;
+
+    private List<String> tagIds = new ArrayList<>();
+
+    private int minimumOrderQuantity = 1;
 
     private String tagline;
     private String description;

@@ -4,9 +4,11 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import vip.gruhasti.pen2paper.dto.AddWishlistItemRequest;
 import vip.gruhasti.pen2paper.dto.WishlistItemDto;
+import vip.gruhasti.pen2paper.model.Category;
 import vip.gruhasti.pen2paper.model.VariantOption;
 import vip.gruhasti.pen2paper.model.Wishlist;
 import vip.gruhasti.pen2paper.model.WishlistItem;
+import vip.gruhasti.pen2paper.repository.CategoryRepository;
 import vip.gruhasti.pen2paper.repository.ProductRepository;
 import vip.gruhasti.pen2paper.repository.WishlistRepository;
 
@@ -20,6 +22,7 @@ public class WishlistService {
 
     private final WishlistRepository wishlistRepository;
     private final ProductRepository productRepository;
+    private final CategoryRepository categoryRepository;
     private final ProductService productService;
 
     public List<WishlistItemDto> getItems(String userId) {
@@ -65,8 +68,10 @@ public class WishlistService {
             double price = firstVariant != null ? firstVariant.getPrice() : 0;
             String variant = firstVariant != null ? firstVariant.getLabel() : "";
             String image = product.getImages().isEmpty() ? "" : product.getImages().get(0);
+            String category = product.getCategoryId() == null ? null
+                    : categoryRepository.findById(product.getCategoryId()).map(Category::getName).orElse(null);
             return new WishlistItemDto(
-                    product.getId(), product.getName(), variant, product.getCategory(),
+                    product.getId(), product.getName(), variant, category,
                     image, price, product.getStockCount(), item.getAddedAt()
             );
         });

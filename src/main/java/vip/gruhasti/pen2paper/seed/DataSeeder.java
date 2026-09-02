@@ -2,20 +2,28 @@ package vip.gruhasti.pen2paper.seed;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 import vip.gruhasti.pen2paper.model.Product;
 import vip.gruhasti.pen2paper.model.ProductReview;
 import vip.gruhasti.pen2paper.model.ProductSpec;
 import vip.gruhasti.pen2paper.model.VariantOption;
+import vip.gruhasti.pen2paper.repository.BrandRepository;
+import vip.gruhasti.pen2paper.repository.CategoryRepository;
 import vip.gruhasti.pen2paper.repository.ProductRepository;
 
 import java.util.List;
 
 @Component
 @RequiredArgsConstructor
+@Order(2)
 public class DataSeeder implements CommandLineRunner {
 
+    private static final String DEFAULT_BRAND = "Gruhasti Basics";
+
     private final ProductRepository productRepository;
+    private final CategoryRepository categoryRepository;
+    private final BrandRepository brandRepository;
 
     @Override
     public void run(String... args) {
@@ -102,9 +110,18 @@ public class DataSeeder implements CommandLineRunner {
     private Product product(String name, String category, String tagline, String description, String longDescription,
                              String image, String variantLabel, List<VariantOption> variants, Double originalPrice,
                              int stockCount, double rating, int reviewCount, List<ProductSpec> specs, List<ProductReview> reviews) {
+        String categoryId = categoryRepository.findByName(category)
+                .orElseThrow(() -> new IllegalStateException("Category seed missing: " + category))
+                .getId();
+        String brandId = brandRepository.findByName(DEFAULT_BRAND)
+                .orElseThrow(() -> new IllegalStateException("Brand seed missing: " + DEFAULT_BRAND))
+                .getId();
+
         Product p = new Product();
         p.setName(name);
-        p.setCategory(category);
+        p.setCategoryId(categoryId);
+        p.setBrandId(brandId);
+        p.setMinimumOrderQuantity(1);
         p.setTagline(tagline);
         p.setDescription(description);
         p.setLongDescription(longDescription);
